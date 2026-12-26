@@ -1,0 +1,610 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\los}{\log^-}
+\newcommand{\B}{\mathcal B}
+\hypersetup{pdftitle={Persistence above a Brownian wall at large amplitude},pdfauthor={Zhouding Liu}}
+\title[Persistence above a Brownian wall]{Persistence above a Brownian wall at large amplitude}
+\subjclass[2020]{Primary 60J65, 60G15. Secondary 60G55, 60K37, 60J60}
+\keywords{Quenched persistence, Brownian wall, Ornstein--Uhlenbeck process, concave majorant, Brownian excursion, strong convexity}
+\begin{document}
+
+\begin{abstract}
+We prove the strict convexity and quadratic growth conjecture of Mallein
+and Mi\l o\'s for the quenched persistence exponent $\gamma$ of a Brownian
+motion above an independent Brownian wall. In fact $\gamma$ is strongly
+convex on bounded intervals. As $\beta\to\infty$,
+\[
+ \gamma(\beta)=\frac{\beta^2}{4}+\frac12\log\beta
+       +\frac{\log\pi-\gamma_{\rm E}-2}{4}
+       +R(\beta),\qquad R(\beta)\asymp\frac{\log\beta}{\beta},
+\]
+where $\gamma_{\rm E}$ is Euler's constant. The logarithmic and constant
+terms come from integration over the heights at successive vertices of
+the least concave majorant of the wall. The convexity argument uses
+local tests of the conditioned path and works for Ornstein--Uhlenbeck
+motion above a general independent stationary continuous wall.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $B,W$ be independent standard Brownian motions. Fix the entire path
+of $W$ and ask for the chance that $B$, given a head start of one, stays
+above $\beta W$ until time $t$. Mallein and Mi\l o\'s \cite{MM} proved
+that the limit
+\begin{equation}\label{gamma}
+ \gamma(\beta)=-\lim_{t\to\infty}
+ \frac{\log\Pp\{1+B_s\ge\beta W_s,\ 0\le s\le t\mid W\}}{\log t}
+\end{equation}
+is deterministic. They showed that $\gamma$ is even and convex, with
+$\gamma(\beta)>\gamma(0)=1/2$ for $\beta\ne0$. The same function governs
+random walk persistence in a random environment. In Remark~1.2 of their
+manuscript they conjectured strict convexity and quadratic growth.
+
+\begin{theorem}\label{main}
+For each $M<\infty$ there is $c_M>0$ such that for all $b,d\in[-M,M]$
+and $0<\theta<1$,
+\begin{equation}\label{convex}
+ \gamma((1-\theta)b+\theta d)
+ \le(1-\theta)\gamma(b)+\theta\gamma(d)
+       -c_M\theta(1-\theta)(d-b)^2 .
+\end{equation}
+For every $\beta>0$ one has
+\begin{equation}\label{expansion}
+ \gamma(\beta)=\frac{\beta^2}{4}+\frac12\log\beta
+             +\frac{\log\pi-\gamma_{\rm E}-2}{4}+R(\beta),
+ \qquad R(\beta)>0 .
+\end{equation}
+There are absolute constants $0<c<C$ such that
+\begin{equation}\label{sharp}
+ c\frac{\log\beta}{\beta}\le R(\beta)\le C\frac{\log\beta}{\beta}
+ \qquad(\beta\ge2).
+\end{equation}
+\end{theorem}
+
+The energy of an absolutely continuous majorant gives a natural first
+approximation to the cost of crossing a high wall. For the related
+one-sided energy problem see Lifshits and Nikitin \cite{LN}.
+To go beyond the leading term, we integrate the Gaussian transition
+densities at the vertices of the Brownian majorant. At a vertex where
+the slope drops by $\lambda$, a height $x$ above the wall carries the
+factor $\exp(-\beta\lambda x)$. Integration gives a factor
+$1/(\beta\lambda)$ per vertex. We show that the remaining constraints
+between vertices cost $o(1)$ per vertex as $\beta$ increases, even after
+taking logarithms before averaging over the wall.
+
+Strict convexity requires a different estimate. At two amplitudes we
+compare the conditional laws of the surviving path. On each of many short
+intervals, a bounded Lipschitz function distinguishes these laws by an
+amount proportional to the amplitude difference. We construct the function
+by conditioning on the two endpoints. Its expectation vanishes at the
+lower amplitude for every pair of endpoints. This removes any need to
+estimate the change of the endpoint distribution.
+
+\section{Stationary persistence}
+
+Let $X$ be a stationary Ornstein--Uhlenbeck process of variance one with
+covariance $e^{-\mu|s-t|}$, $\mu>0$, and let $Y$ be an independent
+continuous stationary process. Write
+\[
+ F_T(b,Y)=-\log\Pp\{X_t\ge bY_t,\ 0\le t\le T\mid Y\}.
+\]
+
+\begin{theorem}\label{ou}
+Suppose $\E\sup_{[0,1]}|Y|^2<\infty$ and $\Pp(Y_0\ne0)>0$.
+Then the limit
+\[
+ \Gamma(b)=\lim_{T\to\infty}T^{-1}\E F_T(b,Y)
+\]
+exists, is finite and satisfies \eqref{convex} with constants depending
+also on the two processes. For stationary standard Ornstein--Uhlenbeck
+processes $X,Y$ of rate $1/2$ we have $\Gamma=\gamma$.
+\end{theorem}
+
+For existence, events specifying lower bounds on $X$ are positively
+associated. On any finite grid the values are increasing functions
+of independent normal variables by the autoregressive representation.
+Positive association follows by induction from the one-variable covariance
+inequality and passes to continuous time by dense grids. Thus
+$\E F_T$ is subadditive in $T$. On a unit interval the probability that
+$X$ stays above $u\ge0$ is at least $c\exp(-C(1+u)^2)$. Indeed, take
+$X_0\ge e^\mu(u+1)$ and keep the independent noise part within one.
+Hence $\E F_T\le C_M(T+1)$ on $|b|\le M$, and subadditivity gives the
+limit. The subadditive ergodic theorem also gives almost sure and $L^1$
+convergence along integer times, with deterministic limit for the
+mixing Ornstein--Uhlenbeck wall. Monotonicity in $T$ fills in real times.
+
+To identify the limit in the Brownian case take
+$X_u=e^{-u/2}B_{e^u}$ and $Y_u=e^{-u/2}W_{e^u}$.
+For $t\ge1$ and a fixed wall let $A_x(t)$ be the probability of
+$x+B_s\ge\beta W_s$ on $[1,t]$ and $p(t)$ the probability in
+\eqref{gamma}. By association and translation of the initial normal
+$B_1$, for each $h>1$,
+\[
+ p(1)A_0(t)\le p(t)\le A_1(t)
+       \le e^{(h-1)/2} A_0(t)^{1-1/h}.
+\]
+Here $p(1)>0$ by Brownian support and the last bound is H\"older's
+inequality applied to $e^{B_1-1/2}$. Since $-\log A_0(t)=F_{\log t}$,
+letting $h\to\infty$ gives the identification and proves \eqref{gamma}
+directly. We will also use that for almost every wall and \emph{every}
+$u>0$,
+\begin{equation}\label{start}
+ -\log\Pp\{B_s\ge\beta W_s,\ u\le s\le t\mid W\}
+        \sim\gamma(\beta)\log t .
+\end{equation}
+First apply the stationary limit at the countably many starting times
+$u=e^j$, $j\in\Z$, then use inclusion. In particular $u$ and the times
+$t$ tending to infinity may depend on the wall.
+
+\section{A quantitative convexity estimate}
+
+We work on finite grids. Let $G$ be a centered nondegenerate Gaussian
+law of covariance $C$ in $\R^n$, let $G_b$ be its law conditioned on
+the coordinatewise inequalities $x\ge b y$ for fixed $y\in\R^n$, and put
+$F_b=-\log G\{x\ge b y\}$. Write $|x|_C^2=x^\top C^{-1}x$.
+
+\begin{lemma}\label{transport}
+There is a coupling $(U,V)$ of $G_b,G_d$ for which
+\[
+ (1-\theta)F_b+\theta F_d-F_{(1-\theta)b+\theta d}
+ \ge \tfrac12\theta(1-\theta)\E|U-V|_C^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use successive increasing conditional quantile maps to send $U$ to $V$.
+The triangular map $T$ is smooth on the open orthant of $G_b$ with
+positive diagonal derivatives. This follows by differentiating Gaussian
+integrals over the fixed remaining coordinate intervals and inverting
+strictly increasing conditional distribution functions. The interpolating
+map $(1-\theta)I+\theta T$ is injective by triangularity. The logarithm
+of its Jacobian determinant is at least $\theta\log\det DT$ by concavity
+on each diagonal entry. Change of variables gives convexity of
+$\int f\log f$ along this interpolation of densities. All endpoint
+log densities are integrable under their laws. For the interpolant the
+same change of variables gives the upper bound, and its finite second
+moment bounds entropy from below by comparison with a Gaussian.
+The Gaussian potential $|x|_C^2/2$ contributes the stated quadratic
+deficit. Relative entropy with respect to $G$ is minimized on each
+allowed orthant by the conditional law, with value $F_b$ at amplitude
+$b$. The interpolated vector satisfies the intermediate constraint.
+\end{proof}
+
+Fix $\ell>0$ and use a grid of $2^k$ equal steps per block of length
+$\ell$, $k\ge1$, on $[0,n\ell]$. For a grid vector $v$ let $\|v\|_j$
+be its maximum absolute value on block $j$, including endpoints.
+For the covariance $C$ of $X$ on this grid,
+\begin{equation}\label{blockcost}
+ \sum_{j=1}^n\|v\|_j^2\le C_\ell |v|_C^2
+\end{equation}
+uniformly in $k,n$. Indeed, with $\rho=e^{-\mu\ell/2^k}$ the energy is
+$v_0^2+\sum_i(v_{i+1}-\rho v_i)^2/(1-\rho^2)$. Iteration and Cauchy--Schwarz
+bound the maximum on a block by its initial absolute value plus the square
+root of the block sum. The sum of squared initial values is bounded by a
+constant times the energy because the covariance matrix on block endpoints
+has bounded row sums. Explicitly, for restriction $J$ to these endpoints,
+$\|JC^{1/2}\|^2=\|JCJ^\top\|$.
+
+After possibly reversing $Y$ and the amplitudes, continuity and stationarity
+give $0<m_0<m_1$, $\ell>0$ and $p_0>0$ such that a block is good, meaning
+$m_0\le Y_t\le m_1$ throughout it, with probability $p_0$.
+Take $-M\le b<d\le M$ and work conditionally on a realized wall.
+
+\begin{lemma}\label{local}
+There are $K$ and, for each sufficiently large fixed $A>K+2$, a constant
+$c>0$ with the following property. On each good block there is a bounded
+function $\Psi$ of that block's grid values with Lipschitz constant at
+most $1/c$ in the maximum norm, such that
+\[
+ \E_b\Psi=0,\qquad
+ \E_d\Psi\ge c(d-b)\,\Pp_d\{X_{\rm left},X_{\rm right}\in[K+1,A]\}.
+\]
+Subscripts mean conditioning on survival over the entire grid.
+The constants are uniform in the grid, the block and the good wall.
+\end{lemma}
+\begin{proof}
+Given its endpoints $e=(e_0,e_1)$, the path on the block under either
+conditioning is an Ornstein--Uhlenbeck bridge restricted by the block
+inequalities. For $e\in[K-1,A+2]^2$ let $p_s(e)$ be the unrestricted
+bridge probability of those inequalities at amplitude $s$. Its mean path
+is
+\[
+ m_e(t)=\frac{\sinh(\mu(\ell-t))e_0+\sinh(\mu t)e_1}{\sinh(\mu\ell)}.
+\]
+Take $K$ so large that $m_e\ge M m_1+4$ there. The centered bridge has
+positive probability of staying within one in absolute value, so
+$p_s(e)$ is bounded below uniformly. It is log-concave in $e$ by
+Pr\'ekopa's theorem applied to the interior bridge coordinates. The bounds
+on $\log p_s$ therefore give a uniform Lipschitz constant on $[K,A+1]^2$
+by the unit margin.
+
+Moreover $p_b(e)-p_d(e)\ge c(d-b)$ there. Write the bridge as
+$m_e(t)+Zg(t)+R(t)$, where $Z$ is its standardized centered midpoint
+value and $R$ is independent of $Z$. The regression function $g$ is
+positive in the interior and zero at the ends, by the bridge covariance
+formula, or by the two conditional mean formulas on the half blocks.
+On $\{\|R\|_\infty\le1\}$, which has fixed positive probability, the
+constraint becomes
+\[
+ Z\ge \max_{t\ {\rm interior\ grid}}
+       \frac{sY_t-m_e(t)-R(t)}{g(t)}.
+\]
+This maximum lies in a fixed compact interval by the high mean and the
+midpoint test. It increases by at least $(d-b)m_0/\max g$.
+Outside the small-ball event it is still nondecreasing. The normal
+density on the compact interval proves the claimed difference.
+
+Let $\chi=\min(1,(\min_t X_t-Mm_1-1)_+)$, where the inner minimum runs
+over the block grid. Let $D(e)$ be its unrestricted bridge expectation.
+Then $D$ is uniformly positive and Lipschitz on $[K,A+1]^2$ by coupling
+with the same centered bridge. On the support where $\chi>0$ all the
+constraints hold. Choose a Lipschitz cutoff $\psi$ supported in
+$[K,A+1]^2$, between zero and one and equal to one on $[K+1,A]^2$.
+Use
+\[
+ \Psi=\psi(e)\big(\chi-D(e)/p_b(e)\big)
+\]
+on the supporting box and zero outside. Its conditional expectation given
+the endpoints at amplitude $s$ is $\psi(e)D(e)(1/p_s(e)-1/p_b(e))$ there.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{ou}]
+By positive association, on every block
+$\Pp_d\{X_{\rm left},X_{\rm right}\ge K+1\}\ge c_K>0$.
+We may also impose the upper bound $A$ on the endpoints of many good
+blocks. In fact
+\begin{equation}\label{moment}
+ \E_Y\E_d\sum_{j=0}^n X_{j\ell}^2\le C_M(n+1).
+\end{equation}
+For small fixed $s>0$ the unconditioned log moment generating function
+of this sum at $s$ is $O(n+1)$ by the bounded covariance row sums and
+diagonalization. Jensen's inequality under the conditioned law and division
+by the survival probability give \eqref{moment} since the grid cost
+is at most $F_{n\ell}(d,Y)$. Choose $A$ so large that the expected
+sum over good blocks of the probabilities in Lemma~\ref{local} is at least
+$n p_0 c_K/2$, by \eqref{moment} and Markov's inequality.
+
+For any coupling of the two grid laws, Lemma~\ref{local} now gives
+$\E_Y\E\sum_j\|U-V\|_j\ge c n(d-b)$. Cauchy--Schwarz and
+\eqref{blockcost} give a lower bound $c n(d-b)^2$ on the mean coupling
+energy. Applying Lemma~\ref{transport} proves the required deficit for
+the expected grid costs. Equivalently one can square the sum of the
+conditional probability bounds for each fixed wall before averaging,
+so no measurable choice of coupling is needed. Let the nested grids
+increase to a dense set, using continuity and monotone convergence for
+the costs. Divide by $n\ell$ and let $n\to\infty$.
+\end{proof}
+
+\section{Integration at the vertices of the wall}
+
+Let $K$ be the least concave majorant of $W$ on $[0,\infty)$.
+We use Groeneboom's decomposition in the form of
+Ouaki and Pitman \cite[Theorems 2.1 and 2.2]{OP}.
+The pairs $(s,L)$ of slope and length of its faces form a Poisson process
+on $(0,\infty)^2$ with intensity
+\[
+ \frac{\exp(-s^2 L/2)}{\sqrt{2\pi L}}\,\dd s\,\dd L .
+\]
+Given $K$, the gaps $K-W$ on the successive faces, rescaled to unit time
+and divided by the square root of the face length, are independent
+standard Brownian excursions. The intensity in coordinates $(s,N)$ with
+$N=s\sqrt L$ is $\dd s/s$ times the standard half-normal law.
+
+Number the faces in decreasing order of slope, starting with the first
+slope $s_0<1$. Let $t_i$ be the time of the right endpoint of face $i$,
+$K_i=K(t_i)$, $L_i$ its length, $N_i=s_i\sqrt{L_i}$ and
+$U_i=s_{i+1}/s_i$. The triples $(N_i,U_i,e_i)$, $i\ge0$, with $e_i$
+the normalized excursion, are i.i.d.\ with independent components, $U_i$
+uniform on $(0,1)$. It follows almost surely that
+\begin{equation}\label{clock}
+ \frac{\log t_m}{m}\longrightarrow2,\qquad
+ \frac1m\sum_{i=1}^m N_i^2\longrightarrow1 .
+\end{equation}
+Indeed $-\log s_m\sim m$ and $\log N_m=o(m)$ by the strong law and
+integrability of $|\log N_1|$. Thus $\log L_m\sim2m$ and the same
+holds for $\log(t_0+\sum_{i=1}^m L_i)$.
+
+Fix $\beta>0$. Write $p_m$ for the conditional survival probability
+in \eqref{start} on $[t_0,t_m]$. For $m\ge2$ put
+\[
+ D_0=t_0,\qquad D_i=L_i\ (1\le i\le m),\qquad
+ \lambda_0=K_0/t_0-s_1,\quad
+ \lambda_i=s_i-s_{i+1}\ (1\le i<m),\quad \lambda_m=s_m .
+\]
+All $\lambda_i$ are positive, since $K_0/t_0\ge s_0$.
+For a standard Brownian bridge $Z$ from zero to zero on $[0,1]$ and a
+fixed excursion $e$ write
+\[
+ Q_e(u,v)=\Pp\{Z_t+(1-t)u+tv+\beta e(t)\ge0,\ 0\le t\le1\}.
+\]
+
+\begin{lemma}\label{exact}
+Given the wall, let $E_0,\ldots,E_m$ be independent standard exponential
+variables and $x_i=E_i/(\beta\lambda_i)$. Then
+\begin{align}
+ -\log p_m
+ &=\frac{\beta^2}{2}\left(\frac{K_0^2}{t_0}+\sum_{i=1}^m N_i^2\right)
+   +\sum_{i=0}^m\log(\beta\lambda_i\sqrt{2\pi D_i})-\log J_m,
+                                                     \label{formula}\\
+ J_m&=\E_E\left[
+  \exp\left(-\frac{x_0^2}{2t_0}
+            -\sum_{i=1}^m\frac{(x_i-x_{i-1})^2}{2L_i}\right)
+  \prod_{i=1}^m Q_{e_i}\left(\frac{x_{i-1}}{\sqrt{L_i}},
+                             \frac{x_i}{\sqrt{L_i}}\right)\right].
+                                                     \label{partition}
+\end{align}
+\end{lemma}
+\begin{proof}
+Integrate the joint density of $B_{t_i}=\beta K_i+x_i$ over $x_i\ge0$.
+Given these values the bridges are independent. On face $i$ the
+conditional crossing probability is exactly the $i$-th factor in
+\eqref{partition}, since $K$ is linear there. Expand the Gaussian
+exponents. Their linear part in the negative logarithm is
+\[
+ \beta\left(\frac{K_0}{t_0}x_0+\sum_{i=1}^m s_i(x_i-x_{i-1})\right)
+ =\beta\sum_{i=0}^m\lambda_i x_i .
+\]
+Normalizing these one-sided exponentials gives \eqref{formula}.
+\end{proof}
+
+Now $0<J_m\le1$. For $1\le i<m$ we have
+$\lambda_i\sqrt{D_i}=N_i(1-U_i)$, while
+$\lambda_m\sqrt{D_m}=N_m$. By \eqref{start}, \eqref{clock},
+\eqref{formula} and the strong law,
+\begin{equation}\label{R}
+ 2\gamma(\beta)=\frac{\beta^2}{2}+\log\beta+
+       \E\log\big(\sqrt{2\pi}N_1(1-U_1)\big)
+       +\lim_{m\to\infty}\frac{-\log J_m}{m}.
+\end{equation}
+In particular the last limit exists almost surely for each fixed $\beta$.
+The expectation equals $(\log\pi-\gamma_{\rm E})/2-1$ by the gamma
+integral for $N_1^2$ and $\E\log(1-U_1)=-1$. In particular
+$2R(\beta)=\lim_m(-\log J_m)/m$.
+
+\begin{lemma}\label{low}
+For every $\beta>0$,
+\[
+ 2R(\beta)\ge\E\los\big(\sqrt{2\pi}\beta(1-U_1)N_1\big)>0 ,
+ \qquad \los u=\max(0,-\log u).
+\]
+The right side is at least $c(\log\beta)/\beta$ for $\beta\ge2$.
+\end{lemma}
+\begin{proof}
+Drop the bridge factors in \eqref{partition} and integrate successively
+from $x_m$ back to $x_1$. For any $x_{i-1}$, integration of
+$\exp(-(x_i-x_{i-1})^2/(2L_i))$ against the exponential density of
+$x_i$ gives at most $\min(1,\sqrt{2\pi L_i}\beta\lambda_i)$ by bounding
+the density by $\beta\lambda_i$. Take negative logarithms, omit the
+terminal term and use the strong law. For the order of the bound, on
+$1/\beta\le N_1\le1$ impose
+$1-U_1\le 1/(2\sqrt{2\pi}\beta N_1)$. The integrand is then at least
+$\log2$, and the half-normal density is bounded below on $[0,1]$.
+\end{proof}
+
+\section{The cost between vertices}
+
+The next estimate takes the logarithm at a fixed excursion before
+averaging. This order matters for the conditional persistence exponent.
+
+\begin{lemma}\label{bridge}
+Let $e$ be a standard Brownian excursion. For $\beta\ge2$ and $u,v>0$,
+\[
+ \E_e[-\log Q_e(u,v)]\le
+ \frac C\beta \big(1+\log\beta+\los u+\los v\big) .
+\]
+\end{lemma}
+\begin{proof}
+Put $z=\min(1,u,v)$. For fixed $e$ the bridge events on subintervals
+are positively associated, by the representation of a bridge as a
+positive multiple of time-changed Brownian motion and the grid argument
+of Section~2. Hence the negative log probability is bounded above by
+the sum of the corresponding costs over any finite covering.
+We use the standard representation of $e$ as the norm of three independent
+Brownian bridges, independent of $Z$. On $0\le t\le1/2$ the four bridges
+have the law of $(1-t)(B^0_s,\mathbf B_s)$ at $s=t/(1-t)$ for independent
+one- and three-dimensional Brownian motions. A failure requires
+\[
+ |B^0_s|\ge z+\beta|\mathbf B_s|\qquad\text{for some }0<s\le1 .
+\]
+On $s\le z^2/\beta^2$ the failure probability for each $e$ is at most
+$2\Pp(B^0_1>\beta)$ by one-sided reflection, so the logarithmic cost
+is $O(e^{-c\beta^2})$. On each doubling interval $[l,2l]$ truncated
+at one, the conditional success probability is bounded below by the
+positive constant $\Pp(B^0_s\ge0,\ 1\le s\le2)$ by scaling. Its
+negative logarithm is therefore at most a constant times the conditional
+failure probability. A failure requires the three-dimensional motion
+to enter the ball of radius $\beta^{-1}\sup_{s\le2l}|B_s^0|$ after
+time $l$. For a fixed radius $b$ the probability is at most
+$\E\min(1,b/|\mathbf B_l|)\le Cb/\sqrt l$ by the three-dimensional
+hitting probability. Independence thus gives $C/\beta$ per interval.
+There are $O(1+\log\beta+|\log z|)$ doublings. Time reversal treats the
+second half, proving the bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+For $0\le i<m$ put
+\[
+ d_i=\lambda_i\min(\sqrt{D_i},\sqrt{D_{i+1}}),\qquad
+ d_m=\lambda_m\sqrt{D_m}=N_m .
+\]
+Restrict the expectation in \eqref{partition} to $E_i\le\beta d_i$
+for every $i$, and denote expectation under these independent truncated
+laws by $\widetilde\E$. Put $b_i=\beta d_i$. By Jensen's inequality,
+\begin{align}
+ -\log J_m\le{}&
+ \sum_{i=0}^m\left[-\log(1-e^{-b_i})
+                  +C\min(1,b_i^{-2})\right] \notag\\
+ &+\sum_{i=1}^m
+ \widetilde\E\left[-\log Q_{e_i}\left(
+                 \frac{x_{i-1}}{\sqrt{L_i}},\frac{x_i}{\sqrt{L_i}}\right)\right].
+ \label{Jbound}
+\end{align}
+Indeed the quadratic cost is at most $C\sum_i E_i^2/b_i^2$ and
+$\widetilde\E E_i^2\le C\min(1,b_i^2)$.
+
+For $1\le i<m$ the variable
+\[
+ d_i=(1-U_i)\min(N_i,N_{i+1}/U_i)
+       \ge(1-U_i)\min(N_i,N_{i+1})
+\]
+satisfies $\Pp(d_i\le x)\le Cx(1+|\log x|)$ for $0<x\le1$,
+by conditioning on $1-U_i$ and using the bounded half-normal density.
+Consequently the mean of each such summand in the first line of
+\eqref{Jbound} is $O((1+\log\beta)/\beta)$.
+In detail, for $b_i\le1$ integrate the bound $C(1+\los b_i)$ using
+$\Pp(b_i\le e^{-s})\le C e^{-s}(1+\log\beta+s)/\beta$.
+For $b_i>1$ the summand is $O(b_i^{-2})$, so summing over
+$2^j<b_i\le2^{j+1}$ gives the same order.
+
+For $2\le i<m$ the two arguments of $Q$ are
+\[
+ \frac{E_{i-1}U_{i-1}}{\beta(1-U_{i-1})N_i},
+ \qquad \frac{E_i}{\beta(1-U_i)N_i}.
+\]
+The mean of the corresponding second-line summand in \eqref{Jbound}
+is $O((1+\log\beta)/\beta)$ by Lemma~\ref{bridge}. Indeed $e_i$ is
+independent of all lengths and the auxiliary exponentials. Also
+\[
+ \widetilde\E(\los E_j)^2\le C(1+(\los b_j)^2)
+\]
+by rescaling to $[0,1]$ when $b_j<1$ and direct integration otherwise.
+All logarithms of $U_i,1-U_i,N_i$ have finite second moments, as does
+$\los d_i$ by the preceding tail bound, uniformly for interior indices.
+
+For fixed $\beta$ the interior summands in each line are identically
+distributed functions of a fixed finite window of the i.i.d.\ triples.
+Their averages tend to their means by the strong law on separated
+subsequences. The initial terms are finite and fixed. The terminal terms
+have distributions independent of $m$ for $m\ge3$ and finite means by
+the same estimates, using $d_m=N_m$ and the last bridge argument
+$E_m/(\beta N_m)$. Divided by $m$ they tend to zero almost surely by
+the summable tail criterion and Borel--Cantelli. Thus \eqref{Jbound}
+and \eqref{R} give the upper bound in \eqref{sharp}. Lemma~\ref{low}
+gives the lower bound. Together with Theorem~\ref{ou} these estimates
+prove the theorem.
+\end{proof}
+
+\section{A comparison for the averaged probability}
+
+A related question at the end of Remark~1.7 in \cite{MM} concerns two
+different Ornstein--Uhlenbeck rates when the wall is averaged out before
+taking logarithms. We give bounds in terms of the harmonic and arithmetic
+means of the rates. They apply to any finite mixture.
+
+\begin{proposition}\label{annealed}
+Let $X_i$ be independent stationary Ornstein--Uhlenbeck processes of
+unit variance with positive rates $\mu_i$, $1\le i\le k$, and let
+$v$ be a unit vector. For $S=\sum_i v_i X_i$ define
+\[
+ \delta=-\lim_{T\to\infty}\frac1T\log
+       \Pp\{S_t\ge0,\ 0\le t\le T\}.
+\]
+Then
+\[
+ \left(\sum_i v_i^2/\mu_i\right)^{-1}\le\delta\le\sum_i v_i^2\mu_i .
+\]
+Both inequalities are strict if two rates with nonzero weights differ.
+\end{proposition}
+\begin{proof}
+In the half-space $D=\{x:v\cdot x>0\}$ write $M=\operatorname{diag}(\mu_i)$
+and let $\varphi$ be standard Gaussian measure. The killed process is
+reversible with Dirichlet form $\int_D \ip{M\nabla f}{\nabla f}\dd\varphi$
+on $H^1_0(D,\varphi)$. Its bottom eigenvalue is the infimum of this
+form over $\int_D f^2\dd\varphi=1$. Indeed the form follows by integration
+by parts and killing at the regular boundary. The semigroup at every
+positive time is compact, since its kernel is bounded by the full
+transition kernel relative to $\varphi$, which is square-integrable
+by the Gaussian formula. Its kernel is positive in $D$ by the support
+of bridges. Thus the first eigenfunction can be chosen strictly positive
+and has nonzero integral. Applying the spectral theorem to the constant
+one gives the stated limit and identifies it with the bottom eigenvalue.
+The same rate holds from each fixed interior point by applying one
+unit of the killed semigroup first, whose kernel at that point is positive
+and in $L^2(\varphi)$.
+
+The trial function $v\cdot x$ gives the upper bound. Equality would make
+it an eigenfunction, which requires $Mv$ parallel to $v$. For the lower
+bound use
+\[
+ \ip{M\nabla f}{\nabla f}\ge
+ \frac{(v\cdot\nabla f)^2}{\ip{M^{-1}v}{v}}
+\]
+and the one-dimensional Gaussian Dirichlet inequality on each normal
+half-line. The latter follows by odd extension and the Gaussian
+Poincar\'e inequality. Equality there requires
+$f(y+zv)=z c(y)$, $y\perp v$, $z>0$. Equality in the matrix bound
+would require $c(y)v+z\nabla_y c(y)$ parallel to $M^{-1}v$ for almost
+every $y,z$. Taking two distinct $z$ and using that $c$ is nonzero on
+a set of positive measure shows that $M^{-1}v$ must be parallel to $v$.
+\end{proof}
+
+For the unit diffusion coefficients of \cite{MM}, the standardized normal
+to the half-space is proportional to
+$(\mu_1^{-1/2},-\beta\mu_2^{-1/2})$. Thus the averaged exponent is
+strictly between the two rates when $\beta\ne0$ and the rates differ.
+
+\begin{thebibliography}{9}
+\bibitem{LN}
+M.~A.~Lifshits and S.~E.~Nikitin,
+\href{https://doi.org/10.1137/S0040585X97T99174X}{Energy saving approximation of Wiener process under unilateral constraints},
+\emph{Theory Probab. Appl.} \textbf{69} (2024), 59--70.
+
+\bibitem{MM}
+B.~Mallein and P.~Mi\l o\'s,
+\href{https://doi.org/10.1214/17-AIHP859}{Brownian motion and random walk above quenched random wall},
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{54} (2018), 1877--1916.
+Remark numbers refer to the
+\href{https://www.math.univ-toulouse.fr/~bmallein/publications/bmoverbm.pdf}{authors' manuscript of August 3, 2017}.
+
+\bibitem{OP}
+M.~Ouaki and J.~Pitman,
+\href{https://doi.org/10.1214/22-EJP769}{Markovian structure in the concave majorant of Brownian motion},
+\emph{Electron. J. Probab.} \textbf{27} (2022),
+\href{https://arxiv.org/abs/2105.11042}{arXiv:2105.11042}.
+\end{thebibliography}
+\end{document}
