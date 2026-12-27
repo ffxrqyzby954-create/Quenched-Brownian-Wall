@@ -22,7 +22,7 @@ Here $\gamma_{\rm E}$ is Euler's constant. The remainder is positive for every $
 - Sections 4 and 5 integrate the heights at the vertices of the Brownian majorant using [Groeneboom's decomposition](https://doi.org/10.1214/22-EJP769). The bounds on the remainder match in order.
 - Proposition 6.1 gives harmonic and arithmetic mean bounds for the exponent obtained by averaging over the wall first. This also answers the unequal-rate comparison in Remark 1.7 of the authors' manuscript when the wall coefficient is nonzero.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the conditional bridge estimates and the passage from random vertex times to the persistence exponent are welcome.
+This proof has not been peer reviewed. Independent checks of the conditional bridge estimates and the passage from random vertex times to the persistence exponent are welcome.
 
 Build with `latexmk -pdf Brownian_Wall.tex` using TeX Live.
 
